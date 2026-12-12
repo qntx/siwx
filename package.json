@@ -24,7 +24,7 @@
     "test:parity:random": "seed=$((RANDOM * RANDOM)); echo \"seed: $seed\"; bun scripts/parity/differential.ts --seed $seed --count 5000 && SIWX_DIFFERENTIAL=../../target/parity/differential.json cargo test -p siwx --test differential --all-features -- --ignored"
   },
   "devDependencies": {
-    "@qntx/oxfmt": "1.1.1",
+    "@qntx/oxfmt": "2.0.0",
     "@qntx/oxlint": "1.1.1",
     "@qntx/tsconfig": "1.0.1",
     "@taplo/cli": "0.7.0",
