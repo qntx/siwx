@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: qntx/workflows/.github/workflows/ci-bun.yml@v2
+    uses: qntx/workflows/.github/workflows/ci-bun.yml@c463888f2634a5578e70c8924a2dd5ee983dff77 # v2.15.0
     permissions:
       contents: read
     # bun run build → vp run -r build
@@ -25,7 +25,7 @@ jobs:
       scripts: test:parity
 
   rust:
-    uses: qntx/workflows/.github/workflows/ci-rust.yml@v2
+    uses: qntx/workflows/.github/workflows/ci-rust.yml@c463888f2634a5578e70c8924a2dd5ee983dff77 # v2.15.0
     permissions:
       contents: read
     with:
@@ -35,7 +35,7 @@ jobs:
       doc: true
 
   rust-minimal:
-    uses: qntx/workflows/.github/workflows/ci-rust.yml@v2
+    uses: qntx/workflows/.github/workflows/ci-rust.yml@c463888f2634a5578e70c8924a2dd5ee983dff77 # v2.15.0
     permissions:
       contents: read
     with:
