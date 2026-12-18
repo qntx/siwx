@@ -72,19 +72,32 @@ pub fn validate_address(address: &str) -> Result<(), Error> {
     canonical_point(&address_bytes(address)?)
 }
 
-/// CAIP-2 reference for a Solana `chain-id` alias.
+/// CAIP-2 reference for a Solana `chain-id`.
 ///
-/// Accepts `mainnet|testnet|devnet|localnet` and the `solana:`-prefixed
-/// forms. Aliases map to the cluster genesis hash (truncated to CAIP-2's
-/// 32-char reference limit); `localnet` maps to `localnet`.
-fn chain_reference(chain_id: &str) -> Result<&'static str, Error> {
-    match chain_id.strip_prefix("solana:").unwrap_or(chain_id) {
-        "mainnet" => Ok("5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"),
-        "testnet" => Ok("4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z"),
-        "devnet" => Ok("EtWTRABZaYq6iMfeYKouRu166VU2xqa1"),
-        "localnet" => Ok("localnet"),
-        _ => Err(Error::field(Field::ChainId, "unknown Solana cluster")),
+/// Accepts the cluster aliases `mainnet|testnet|devnet|localnet` and the
+/// `solana:`-prefixed forms, which map to the cluster genesis hash
+/// (truncated to CAIP-2's 32-char reference limit); `localnet` maps to
+/// `localnet`. A well-formed CAIP-2 genesis-hash reference — base58,
+/// at most 32 chars — is also accepted verbatim.
+fn chain_reference(chain_id: &str) -> Result<&str, Error> {
+    let base = chain_id.strip_prefix("solana:").unwrap_or(chain_id);
+    match base {
+        "mainnet" => return Ok("5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"),
+        "testnet" => return Ok("4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z"),
+        "devnet" => return Ok("EtWTRABZaYq6iMfeYKouRu166VU2xqa1"),
+        "localnet" => return Ok("localnet"),
+        _ => {}
     }
+    let base58 = base
+        .bytes()
+        .all(|b| b.is_ascii_alphanumeric() && !matches!(b, b'0' | b'O' | b'I' | b'l'));
+    if !base.is_empty() && base.len() <= 32 && base58 {
+        return Ok(base);
+    }
+    Err(Error::field(
+        Field::ChainId,
+        "unknown Solana cluster or malformed CAIP-2 reference",
+    ))
 }
 
 /// Base58 encoding of `bytes` for error messages.

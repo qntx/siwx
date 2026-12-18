@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- **SVM chain-id accepts CAIP-2 genesis-hash references**: `chainId` may be a
+  base58 reference of at most 32 characters — bare or `solana:`-prefixed —
+  in addition to the cluster aliases (`mainnet`, `testnet`, `devnet`,
+  `localnet`). References are bound verbatim into the CAIP-10 account id.
+  New cases in `vectors/svm/account.json`.
+
 ### Changed
 
 - Linux binaries now run on glibc 2.28+ (RHEL 8 and its rebuilds, Debian 10,

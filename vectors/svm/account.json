@@ -49,6 +49,36 @@
       "accountId": "solana:localnet:9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj"
     },
     {
+      "name": "genesis-hash ref mainnet",
+      "address": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+      "chainId": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "accountId": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp:9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj"
+    },
+    {
+      "name": "solana: prefixed genesis-hash ref mainnet",
+      "address": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+      "chainId": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "accountId": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp:9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj"
+    },
+    {
+      "name": "genesis-hash ref testnet",
+      "address": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+      "chainId": "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z",
+      "accountId": "solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z:9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj"
+    },
+    {
+      "name": "genesis-hash ref devnet",
+      "address": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+      "chainId": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "accountId": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1:9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj"
+    },
+    {
+      "name": "short genesis-hash ref",
+      "address": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+      "chainId": "GH7ome3EiwEr7tu9JuTh2dpYW",
+      "accountId": "solana:GH7ome3EiwEr7tu9JuTh2dpYW:9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj"
+    },
+    {
       "name": "unknown cluster",
       "address": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
       "chainId": "mainnet-beta",
@@ -58,9 +88,27 @@
       }
     },
     {
-      "name": "raw genesis hash",
+      "name": "full genesis hash over CAIP-2 limit",
       "address": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
       "chainId": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKtcSfFGg",
+      "error": {
+        "code": "InvalidField",
+        "field": "chainId"
+      }
+    },
+    {
+      "name": "ref with non-base58 char",
+      "address": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+      "chainId": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdl",
+      "error": {
+        "code": "InvalidField",
+        "field": "chainId"
+      }
+    },
+    {
+      "name": "empty solana: ref",
+      "address": "9C6hybhQ6Aycep9jaUnP6uL9ZYvDjUp1aSkFWPUFJtpj",
+      "chainId": "solana:",
       "error": {
         "code": "InvalidField",
         "field": "chainId"
