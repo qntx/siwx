@@ -47,8 +47,10 @@ throw `RangeError` rather than silently disabling the checks.
   address must be a canonical EIP-55 or all-lowercase hex — mixed-case strings
   that fail the checksum are rejected (`InvalidField { address }`).
 - SVM: `solana:<genesis-hash prefix>:<base58 address>`. Chain ids are
-  cluster aliases (`mainnet`, `testnet`, `devnet`, `localnet`) or
-  `solana:`-prefixed forms; unknown clusters are `InvalidField { chainId }`.
+  cluster aliases (`mainnet`, `testnet`, `devnet`, `localnet`), their
+  `solana:`-prefixed forms, or a well-formed CAIP-2 genesis-hash reference
+  (base58, at most 32 chars) accepted verbatim; anything else is
+  `InvalidField { chainId }`.
 
 ## Verification rules
 

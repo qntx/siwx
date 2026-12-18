@@ -4,6 +4,7 @@
  */
 
 import { equalBytes } from "@noble/curves/utils.js";
+import { base58 } from "@scure/base";
 
 import type { AccountId } from "../core/account.ts";
 import { createAccountId } from "../core/account.ts";
@@ -24,7 +25,14 @@ const NAMESPACE = "solana";
 const CHAIN_NAME = "Solana";
 const OFFCHAIN_DOMAIN = new Uint8Array([0xff, ...utf8Encode("solana offchain")]);
 
-/** CAIP-2 reference for a Solana `chainId` alias. */
+/**
+ * CAIP-2 reference for a Solana `chainId`.
+ *
+ * Cluster aliases `mainnet|testnet|devnet|localnet` (optionally `solana:`-prefixed) map to the
+ * cluster genesis hash, truncated to CAIP-2's 32-char reference limit; `localnet` maps to
+ * `localnet`. A well-formed CAIP-2 genesis-hash reference — base58, at most 32 chars — is also
+ * accepted verbatim.
+ */
 function chainReference(chainId: string): string {
   const base = chainId.startsWith("solana:") ? chainId.slice(7) : chainId;
   switch (base) {
@@ -37,8 +45,20 @@ function chainReference(chainId: string): string {
     case "localnet":
       return "localnet";
     default:
-      throw fieldError("chainId", "unknown Solana cluster");
+      break;
   }
+  let valid = base.length > 0 && base.length <= 32;
+  if (valid) {
+    try {
+      base58.decode(base);
+    } catch {
+      valid = false;
+    }
+  }
+  if (!valid) {
+    throw fieldError("chainId", "unknown Solana cluster or malformed CAIP-2 reference");
+  }
+  return base;
 }
 
 type Envelope = {
