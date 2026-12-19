@@ -61,7 +61,7 @@
     "smoke:hermes": "bun scripts/hermes-smoke.ts"
   },
   "dependencies": {
-    "@noble/curves": "^2.4.0",
+    "@noble/curves": "^2.5.0",
     "@noble/hashes": "^2.4.0",
     "@scure/base": "^2.4.0"
   },
@@ -71,7 +71,7 @@
     "@types/node": "26.6.11",
     "publint": "0.3.25",
     "typescript": "7.0.2",
-    "vite-plus": "1.8.0"
+    "vite-plus": "1.9.0"
   },
   "devEngines": {
     "packageManager": {
