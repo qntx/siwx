@@ -67,6 +67,7 @@ describe("parseTimestamp edges", () => {
   ];
 
   it.each(good)("accepts %s", (s) => expect(parseTimestamp(s)).toBeDefined());
+
   const bad = [
     "2022-03-17 12:45:13Z",
     "2022-03-17T12:45:13",
